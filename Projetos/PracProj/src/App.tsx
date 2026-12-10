@@ -3,11 +3,12 @@ import { useState } from 'react';
 
 export default function App() {
   const [input, setInput] = useState("")
-  const [tasks, setTasks] = useState([
-    'Estudar react com typescript',
-    'Comprar pao',
-    'Estudar ingles'
-  ])
+  const [tasks, setTasks] = useState<string[]>([])
+
+  const [editTask, setEditTask] = useState({
+    enabled: false,
+    task: ""
+  })
 
 
   function handleRegister(){
@@ -15,10 +16,43 @@ export default function App() {
       alert("Preencha o nome da sua tarefa!")
       return
     }
+
+    if(editTask.enabled){
+      handleSaveEdit()
+      return
+    }
+
     setTasks(tarefas => [...tarefas, input])
     setInput("")
   }
 
+  function handleSaveEdit(){
+    const findIndexTask = tasks.findIndex( (task) => task === editTask.task )
+    const allTasks = [...tasks]
+
+    allTasks[findIndexTask] = input
+    setTasks(allTasks)
+
+    setEditTask({
+      enabled: false,
+      task: ''
+    })
+
+    setInput('')
+  }
+
+  function handleEdit(item: string){
+    setInput(item)
+    setEditTask({
+      enabled: true,
+      task: item
+    })
+  }
+
+  function handleDelete(item: string){
+    const removeTask = tasks.filter( (task) => task != item)
+    setTasks(removeTask)
+  }
 
   return (
     <div>
@@ -28,7 +62,9 @@ export default function App() {
         value={input}
         onChange={ (e) => setInput(e.target.value)}
       />
-      <button onClick={handleRegister}>Adicionar tarefa</button>
+      <button onClick={handleRegister}>
+        {editTask.enabled ? "Atualizar tarefa" : "Adicionar tarefa"}
+      </button>
 
       <hr />
 
@@ -37,7 +73,8 @@ export default function App() {
           <span>
             {item}
           </span>
-          <button>Excluir</button>
+          <button onClick={ () => handleEdit(item)}>Editar</button>
+          <button onClick={() => handleDelete(item)}>Excluir</button>
         </section>
        ))}
     </div>
