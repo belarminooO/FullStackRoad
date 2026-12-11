@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function App() {
   const [input, setInput] = useState("")
@@ -10,6 +10,15 @@ export default function App() {
     task: ""
   })
 
+  useEffect(() => {
+    const tarefasSalvas = localStorage.getItem('@ListaTarefas')
+
+    if(tarefasSalvas){
+      setTasks(JSON.parse(tarefasSalvas))
+    }
+
+    console.log(tarefasSalvas)
+  },[])
 
   function handleRegister(){
     if(!input){
@@ -24,6 +33,7 @@ export default function App() {
 
     setTasks(tarefas => [...tarefas, input])
     setInput("")
+    localStorage.setItem('@ListaTarefas', JSON.stringify([...tasks, input]))
   }
 
   function handleSaveEdit(){
@@ -39,6 +49,7 @@ export default function App() {
     })
 
     setInput('')
+    localStorage.setItem('@ListaTarefas', JSON.stringify(allTasks))
   }
 
   function handleEdit(item: string){
@@ -52,6 +63,7 @@ export default function App() {
   function handleDelete(item: string){
     const removeTask = tasks.filter( (task) => task != item)
     setTasks(removeTask)
+    localStorage.setItem('@ListaTarefas', JSON.stringify(removeTask))
   }
 
   return (
