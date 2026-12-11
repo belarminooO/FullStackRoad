@@ -1,10 +1,12 @@
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 export default function App() {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const firstRender = useRef(true)
+
   const [input, setInput] = useState("")
   const [tasks, setTasks] = useState<string[]>([])
-
   const [editTask, setEditTask] = useState({
     enabled: false,
     task: ""
@@ -17,8 +19,20 @@ export default function App() {
       setTasks(JSON.parse(tarefasSalvas))
     }
 
-    console.log(tarefasSalvas)
   },[])
+
+  useEffect( () => {
+
+    //Bloqueio do useEffect para que nao corra assim que o componente for criado
+    if(firstRender.current){
+      firstRender.current = false
+      return
+    }
+
+    localStorage.setItem('@ListaTarefas', JSON.stringify(tasks))
+    console.log('useEffect foi chamado!')
+
+  },[tasks])
 
   function handleRegister(){
     if(!input){
@@ -33,7 +47,6 @@ export default function App() {
 
     setTasks(tarefas => [...tarefas, input])
     setInput("")
-    localStorage.setItem('@ListaTarefas', JSON.stringify([...tasks, input]))
   }
 
   function handleSaveEdit(){
@@ -49,10 +62,12 @@ export default function App() {
     })
 
     setInput('')
-    localStorage.setItem('@ListaTarefas', JSON.stringify(allTasks))
   }
 
   function handleEdit(item: string){
+
+    inputRef.current?.focus()
+
     setInput(item)
     setEditTask({
       enabled: true,
@@ -60,10 +75,10 @@ export default function App() {
     })
   }
 
+
   function handleDelete(item: string){
     const removeTask = tasks.filter( (task) => task != item)
     setTasks(removeTask)
-    localStorage.setItem('@ListaTarefas', JSON.stringify(removeTask))
   }
 
   return (
@@ -73,6 +88,7 @@ export default function App() {
         placeholder='Digite o nome da tarefa...'
         value={input}
         onChange={ (e) => setInput(e.target.value)}
+        ref={inputRef}
       />
       <button onClick={handleRegister}>
         {editTask.enabled ? "Atualizar tarefa" : "Adicionar tarefa"}
