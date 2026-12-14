@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 
 export default function App() {
   const inputRef = useRef<HTMLInputElement>(null)
@@ -81,6 +81,10 @@ export default function App() {
     setTasks(removeTask)
   }
 
+  const totalTarefas = useMemo( () => {
+    return tasks.length
+  }, [tasks])
+
   return (
     <div>
       <h1>Lista de tarefas</h1>
@@ -95,6 +99,9 @@ export default function App() {
       </button>
 
       <hr />
+
+      <strong>Voce tem {totalTarefas} tarefas</strong>
+      <br /><br />
 
        {tasks.map((item, index) => (
         <section key={item}>
