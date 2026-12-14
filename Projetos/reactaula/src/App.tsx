@@ -1,29 +1,24 @@
 import { useState } from 'react'
 import './App.css'
 
+import logoImg from './assets/logo.png'
+
 export default function App() {
-  const [signed, setSigned] = useState(false);
+
   return (
-    <div>
-      <button onClick={ () => setSigned(true)}>Entrar</button>
+    <div className='container'>
+      <img className='logo' src={logoImg} alt="Logo frases" />
 
-      <br /><br />
+      <h2 className='title'>Categorias</h2>
 
-      {/* sem if ternario */}
-      {signed && (
-        <div>
-          <h1>Bem vindo Belarmino Sacate</h1>
-          <p>Usuario online!</p>
-          <button onClick={ () => setSigned(false)}> Sair</button>
-        </div>
-      )}
+      <section className='category-area'>
+        <button className='category-button'>Motivacao</button>
+        <button className='category-button'>Bem estar</button>
+      </section>
 
-      {/* Forma de fazer com if ternario */}
-      {/* {signed ? (
-        <h1>Bem vindo Belarmino!</h1>
-      ) : (
-        <h1>Nenhum usuario online!</h1>
-      )} */}
+      <button className='button-frase'>Gerar Frase</button>
+
+      <p className='textoFrase'>Alguma frase vai vir aqsdasdadadas ad asd as dsa das dsa dui!</p>
     </div>
   )
 }
